@@ -80,6 +80,92 @@ rules-faithful environment — plus a polished web app to **watch** agents duel,
 
 ---
 
+
+## How to use
+
+Install with [the Docker quick start](#quick-start-local-docker) or
+[the native development setup](#local-dev-without-docker-optional), then open
+[the local app](http://localhost:5173).
+
+1. In **Watch**, choose the two decks and agents, start a match, and advance play to see
+   each agent's decisions.
+2. In **Play**, choose a deck and AI opponent, then select from the legal actions shown
+   for your turn.
+3. Use **Decks** and **Card explorer** to inspect the implemented card pool. Imported
+   card metadata does not automatically implement that card's game rules.
+4. Use **Model arena** for a small comparison before scheduling a longer tournament.
+   Training commands and their output locations are documented below.
+5. Sign in when using account features such as saved results and favorites. Use local
+   development credentials only on your development stack.
+
+## Example requests and responses
+
+The following requests target a **local** instance. Responses are illustrative
+source-defined examples, not a claim that a production service was queried.
+
+Check the backend:
+
+```bash
+curl --fail-with-body http://localhost:8000/api/health
+```
+
+```json
+{"ok":true,"checkpoint_loaded":true}
+```
+
+`checkpoint_loaded` is a boolean based on whether the configured checkpoint file exists;
+it can be `false` on an installation without one.
+
+Start a repeatable watch match with the built-in heuristic on both sides:
+
+```bash
+curl --fail-with-body http://localhost:8000/api/game/new \
+  -H 'Content-Type: application/json' \
+  --data '{"mode":"ai_vs_ai","deck_a":"charizard_ex","deck_b":"gardevoir_ex","agent_a":"heuristic","agent_b":"heuristic","seed":42}'
+```
+
+Expected HTTP `200` response excerpt:
+
+```json
+{
+  "game_id": "a1b2c3d4e5f6",
+  "seed": 42,
+  "deck_a": "charizard_ex",
+  "deck_b": "gardevoir_ex",
+  "ai_moves": [],
+  "opponent_read": null
+}
+```
+
+The complete response also includes `state`, including the board and `legal_actions`.
+The game ID is generated per request; use your returned ID for subsequent
+`POST /api/game/{id}/step` calls. Fetch `GET /api/decks` and `GET /api/agents` to discover
+the catalogs actually available in your checkout.
+
+The request model, health result, and game response are defined in
+[backend/api/main.py](backend/api/main.py). For account-protected routes, log in and pass
+the returned token as `Authorization: Bearer <token>`; keep actual tokens out of shared examples.
+
+## Deployment and locations
+
+Source/configuration reviewed **2026-12-18**. Multiple hosting recipes exist in this
+repository. These rows distinguish configured or documented targets from verified live
+service state; this update did not establish which provider currently serves production.
+
+| Component | Location | Status / evidence |
+|---|---|---|
+| Canonical source | [aluminumBath/AI-PTCG](https://github.com/aluminumBath/AI-PTCG), branch `main` | Public source repository |
+| Local frontend / API | `http://localhost:5173` / `http://localhost:8000` | [docker-compose.yml](docker-compose.yml); Postgres persists in `pgdata` |
+| Render frontend / backend | Services named `tcg-frontend` and `tcg-backend` | [render.yaml](render.yaml); actual URLs come from the provisioned services, not the names alone |
+| GitHub Pages frontend | Configured project path `/AI-PTCG/` on the repository's Pages site | [Pages workflow](.github/workflows/pages.yml); frontend only, requires a separately configured `VITE_API_BASE` |
+| Self-hosted alternative | Mac + Cloudflare Tunnel + Neon | [SELF_HOSTING.md](SELF_HOSTING.md) is a deployment recipe; its example hostname is not a verified live address |
+| API / UI code | [backend/api/](backend/api/), [frontend/](frontend/) | FastAPI and React/Vite |
+| Learned models / recorded training data | [backend/checkpoints/](backend/checkpoints/), `backend/data_store/` | Local checkpoints and training/game data; see the training sections |
+
+The Render blueprint enables `autoDeploy`. Review the actual host's deployment settings
+before merging or changing the default branch. A Pages frontend alone cannot run the
+game engine or training backend.
+
 ## Architecture
 
 ```
@@ -101,9 +187,11 @@ render.yaml          production blueprint (backend + frontend, Neon DB)
 
 ## Quick start (local, Docker)
 
-Requirements: Docker + Docker Compose.
+Requirements: Git, Docker, and Docker Compose.
 
 ```bash
+git clone https://github.com/aluminumBath/AI-PTCG.git
+cd AI-PTCG
 docker compose up --build
 ```
 
