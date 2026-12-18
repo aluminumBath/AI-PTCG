@@ -1,3 +1,4 @@
+import SupportModal from './components/SupportModal';
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import { AuthProvider, useAuth } from './auth';
@@ -76,6 +77,7 @@ function OfficialDataToggle() {
 function Shell() {
   const { user, ready, logout } = useAuth();
   const [tab, setTab] = useState('watch');
+  const [showSupport, setShowSupport] = useState(false);
   const [decks, setDecks] = useState([]);
   const [models, setModels] = useState([]);
   const [launch, setLaunch] = useState(null);   // { mode, deck } from Favorites quick-launch
@@ -123,6 +125,7 @@ function Shell() {
             </button>
           </div>
         )}
+        <button type="button" className="nav-item" onClick={() => setShowSupport(true)}>About & Help</button>
         <div className="spacer" />
 
         <div className="userbox">
@@ -155,6 +158,7 @@ function Shell() {
         {tab === 'rules' && <RulesFeed />}
         {tab === 'admin' && user.is_admin && <AdminPanel />}
       </main>
+      {showSupport && <SupportModal onClose={() => setShowSupport(false)} onOpenScreen={screen => { setTab(screen); setShowSupport(false); }} />}
     </div>
   );
 }
@@ -168,3 +172,4 @@ export default function App() {
     </BootGate>
   );
 }
+
