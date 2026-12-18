@@ -81,6 +81,68 @@ rules-faithful environment — plus a polished web app to **watch** agents duel,
 ---
 
 
+## Technology stack
+
+| Layer | Implementation and source |
+| --- | --- |
+| Rules, search and training | Python, NumPy and PyTorch; engine agents plus PPO/AlphaZero-style training code — [backend requirements](backend/requirements.txt) |
+| API | FastAPI, Uvicorn and Pydantic — [api/main.py](backend/api/main.py) |
+| Persistence/auth | SQLAlchemy, Alembic, PostgreSQL driver, bcrypt and JWT; active game sessions are in process memory |
+| Web UI | React 18 and Vite — [frontend/package.json](frontend/package.json) |
+| Deployment recipes | Docker Compose locally, Render service/static-site blueprint and a configured PostgreSQL/Neon database |
+| Verification | Engine/API test tooling, Robot suites and frontend build checks — [CI workflow](.github/workflows/ci.yml) |
+
+## Current uses
+
+- Watch agent matches, play against implemented agents and compare models/decks
+  through the app's game and evaluation endpoints.
+- Train and evaluate local policies, inspect training metrics, and compare
+  results with the tournament/scoreboard tools.
+- Import supported decks, browse card data and prepare simulation/writeup
+  export bundles. The implemented effect pool determines playable card rules;
+  browsing a card in a catalogue does not implement its behavior.
+- Exercise multiplayer and account features in the current service.
+  In-memory game sessions make the existing architecture a single-backend
+  workflow rather than durable distributed match hosting.
+
+## Projected uses
+
+The documented extension path is broader card/effect coverage with corresponding
+regression tests, followed by evaluation of stronger policies across those decks.
+The competition export is a starting point for an offline, time-bounded submission:
+official card IDs, the `cg/` library and observation/action bindings need validation
+for the intended competition environment. These are research and integration
+directions, not proof of competitive strength, complete card coverage or accepted
+competition submissions.
+
+## Best practices
+
+- Evaluate the policy and search budget actually served by the app, using
+  reproducible seeds, enough games and the reported uncertainty. A checkpoint's
+  existence is not a strength or loading-quality assessment.
+- Keep hidden-information assumptions explicit when comparing agents; the
+  documented determinized MCTS simplification differs from information-set play.
+- Add card effects through the engine's effect registry and test the affected
+  game rules before treating imported cards as playable.
+- Run expensive training separately from the serving service. Preserve
+  checkpoint provenance and database backups when replacing models or migrating.
+- Keep API/auth/database credentials out of the frontend and repository.
+  For submission packaging, follow [COMPLIANCE.md](COMPLIANCE.md), enforce
+  offline operation and confirm the applicable competition requirements.
+
+## References
+
+- [Backend dependencies](backend/requirements.txt) and
+  [frontend manifest](frontend/package.json): stack and build commands.
+- [API implementation](backend/api/main.py), [engine](backend/engine/) and
+  [agents](backend/agents/): supported behavior and policy implementations.
+- [Card-pool extension guide](#extending-the-card-pool) and
+  [documented simplifications](#notes--simplifications): model/rules boundaries.
+- [Competition export implementation](backend/competition/export.py) and
+  [repository compliance notes](COMPLIANCE.md): bundle contents and provenance.
+- [Self-hosting guide](SELF_HOSTING.md) and [Render blueprint](render.yaml):
+  deployment recipes; current deployment verification is described below.
+
 ## How to use
 
 Install with [the Docker quick start](#quick-start-local-docker) or
@@ -166,22 +228,19 @@ The Render blueprint enables `autoDeploy`. Review the actual host's deployment s
 before merging or changing the default branch. A Pages frontend alone cannot run the
 game engine or training backend.
 
-## Architecture
+## Project and file structure
 
-```
-backend/
-  engine/     rules engine (cards, state, actions, effects, game loop)
-  agents/     registry + random, heuristic, minimax, MCTS, RL, RL+MCTS
-  eval/       tournament / model-comparison engine
-  rl/         encoder, env, network, PPO trainer, RL agent
-  data/       card database + decks, deck import, live card-API client
-  db/         SQLAlchemy models, session, admin seed
-  auth/       bcrypt + JWT auth routes
-  api/        FastAPI app (game sessions, tournaments, metrics, cards)
-frontend/     React/Vite SPA (watch / play / import / arena / train / cards / admin)
-docker-compose.yml   local: postgres + backend + frontend
-render.yaml          production blueprint (backend + frontend, Neon DB)
-```
+| Path | Purpose |
+| --- | --- |
+| [backend/engine/](backend/engine/) and [data/](backend/data/) | Rules, effects, card definitions, decks and imports |
+| [backend/agents/](backend/agents/), [rl/](backend/rl/) and [eval/](backend/eval/) | Policies, training and tournament evaluation |
+| [backend/api/](backend/api/), [auth/](backend/auth/) and [multiplayer/](backend/multiplayer/) | HTTP API, account access and game-session services |
+| [backend/db/](backend/db/) and [alembic/](backend/alembic/) | Persistence models and schema migrations |
+| [backend/checkpoints/](backend/checkpoints/) | Serving/training model artifacts |
+| [backend/competition/](backend/competition/) | Submission and strategy-writeup export helpers |
+| [frontend/](frontend/) | React app for watch/play, import, arena, metrics and administration |
+| [tests/](tests/) and [tools/](tools/) | API/workflow checks and local utilities |
+| [docker-compose.yml](docker-compose.yml), [render.yaml](render.yaml), [.github/](.github/) | Local services, hosted blueprint and CI/Pages configuration |
 
 ---
 
