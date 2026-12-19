@@ -840,3 +840,9 @@ cards and returns a ready-to-paste sample.
 - Game sessions are held in memory (fine for a single backend instance).
 - Card *data* is live from pokemontcg.io with on-disk caching and an offline
   fallback to the local catalogue; card *rules* are the implemented pool.
+
+## About, Help, Guides and changelog
+
+Select About & Help in the sidebar. About, Help, Changelog, Feedback and Guides share one dialog. Feedback opens this repository’s GitHub issue form for review and submission.
+
+The Guides tab provides three interactive walkthroughs with progress, Back/Next, finish and restart. Changelog shows recent Git commits bundled with the app, with an explicit history revision and offline snapshot fallback. See [APP_HELP.md](docs/APP_HELP.md) for generation hooks, packaging and validation.

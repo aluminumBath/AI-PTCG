@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "repository": "aluminumBath/AI-PTCG",
+  "sourceRevision": "a994375013b11088a8991671f4137b91f750f466",
+  "historyKind": "snapshot",
+  "historyLimited": true,
+  "entries": [
+    {
+      "sha": "a994375013b11088a8991671f4137b91f750f466",
+      "date": "2026-12-18T15:01:22Z",
+      "subject": "docs: document stack, uses, structure and best practices (#2)"
+    },
+    {
+      "sha": "0a8a50fbc2c02dc134258d584cb8758a35e194cc",
+      "date": "2026-12-18T14:40:06Z",
+      "subject": "docs: explain installation, usage, examples and deployment locations (#1)"
+    },
+    {
+      "sha": "69328f2ce09b5165be6e00221b6ad49f671873ad",
+      "date": "2026-07-06T21:48:37Z",
+      "subject": "kaggle: trim STRATEGY_WRITEUP under 2000-word limit; fix game-count consistency"
+    },
+    {
+      "sha": "eaa1e13c612fabff7ac54b6d5f82d30e172a9aac",
+      "date": "2026-07-06T19:52:20Z",
+      "subject": "backend: env-driven CORS allowlist via ALLOWED_ORIGINS"
+    },
+    {
+      "sha": "79a88a64331f2b5f110a8081bae00f9e2957d4b1",
+      "date": "2026-07-06T19:46:38Z",
+      "subject": "Pages: bump workflow actions to latest majors"
+    },
+    {
+      "sha": "41d7d8256760d3f76e284ee25c765f6ea25a1b56",
+      "date": "2026-07-06T14:18:51Z",
+      "subject": "Add Kaggle competition bundle + GitHub Pages deploy"
+    },
+    {
+      "sha": "72344801410c3e92451a02e21d6fde575ca8fd40",
+      "date": "2026-06-23T00:36:06Z",
+      "subject": "update"
+    },
+    {
+      "sha": "53fd1c5607a674fc8ed5acf70edb04413daa873d",
+      "date": "2026-06-19T01:45:12Z",
+      "subject": "add pics"
+    },
+    {
+      "sha": "9ddc3363fd42d0dd54caf59270bdcd7d6cef7993",
+      "date": "2026-06-19T01:40:59Z",
+      "subject": "add pics"
+    },
+    {
+      "sha": "2339104a6290783402d049bf7fa57b6475a42d87",
+      "date": "2026-06-19T01:37:34Z",
+      "subject": "add pics"
+    },
+    {
+      "sha": "842e089ed5e53a2cafc0274cff8ccde31c2ef8fc",
+      "date": "2026-06-19T01:33:57Z",
+      "subject": "add pics"
+    },
+    {
+      "sha": "c90c49cff8d9ae25602cc49003075685df7bef56",
+      "date": "2026-06-19T01:30:39Z",
+      "subject": "add pics"
+    },
+    {
+      "sha": "05469b95193655373dac13a97b6f9e3c35b8955e",
+      "date": "2026-06-19T01:29:19Z",
+      "subject": "add pics"
+    },
+    {
+      "sha": "4e6dd5769a1114eba5c55f21dd750f89cd611aae",
+      "date": "2026-06-19T01:27:49Z",
+      "subject": "add pics"
+    },
+    {
+      "sha": "d00d3953e95d30740b100712fa72097739e13288",
+      "date": "2026-06-19T01:26:47Z",
+      "subject": "add pics"
+    },
+    {
+      "sha": "97a1d28857e2346dbaf969c19da43bd6ce846686",
+      "date": "2026-06-19T01:25:04Z",
+      "subject": "add pics"
+    },
+    {
+      "sha": "19ecc006ebed710540ddbe166572b8b9b2def118",
+      "date": "2026-06-19T01:23:43Z",
+      "subject": "add pics"
+    },
+    {
+      "sha": "77b19f315e863d5692cfaaa717d6b1b13630d89d",
+      "date": "2026-06-19T01:22:38Z",
+      "subject": "add pics"
+    },
+    {
+      "sha": "eb94ab095b3a906ff1c153d64d9bffbcf2bc10ff",
+      "date": "2026-06-19T01:19:00Z",
+      "subject": "still need pics"
+    },
+    {
+      "sha": "b3825bfbc705cad2b791f6918376f02442c3f47f",
+      "date": "2026-06-19T01:15:09Z",
+      "subject": "agents & pics"
+    },
+    {
+      "sha": "a1173ce77694d7e558e745a40c0304ad08497894",
+      "date": "2026-06-18T21:02:59Z",
+      "subject": "add data"
+    },
+    {
+      "sha": "32c6a833b07de32274a4cf75e0abeb451a818153",
+      "date": "2026-06-18T19:36:42Z",
+      "subject": "export update"
+    },
+    {
+      "sha": "c9ee86a382e947edcd422bf1911c456615dbe057",
+      "date": "2026-06-18T18:43:09Z",
+      "subject": "fix deployment"
+    },
+    {
+      "sha": "e08ead70a57fc0e68c5916fc556c3cff593360ee",
+      "date": "2026-06-18T18:29:47Z",
+      "subject": "view sims"
+    },
+    {
+      "sha": "1e7fb02bcbd7a7998368ca91fd5004b205b2a86c",
+      "date": "2026-06-18T17:53:42Z",
+      "subject": "add multiplayer"
+    },
+    {
+      "sha": "192254c5b7dbcea255284dd6a14046282c1ab28b",
+      "date": "2026-06-18T15:53:41Z",
+      "subject": "add models"
+    },
+    {
+      "sha": "aeb5f23c8c55b9c30e917d63cafbc44829eb4016",
+      "date": "2026-06-17T21:57:53Z",
+      "subject": "multiple decks and models"
+    },
+    {
+      "sha": "e5c691481e7d0bb1ee704d7178c275514edd7bd3",
+      "date": "2026-06-17T18:36:08Z",
+      "subject": "update model"
+    },
+    {
+      "sha": "0d5cf9fcaf6670c3f3cdeeb1b165c1440a16cd1f",
+      "date": "2026-06-17T18:28:22Z",
+      "subject": "init"
+    }
+  ]
+}

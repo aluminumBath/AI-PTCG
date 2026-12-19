@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
-    "preview": "vite preview --host --port 4173"
+    "preview": "vite preview --host --port 4173",
+    "predev": "node scripts/generate-changelog.mjs",
+    "prebuild": "node scripts/generate-changelog.mjs",
+    "test:changelog": "node --test scripts/changelog.test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
